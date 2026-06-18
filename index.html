@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Clients Photos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Clients Photos</h1>
+  <p>Stockage local sur iPhone</p>
+</header>
+
+<main>
+
+  <section id="view-list">
+    <div class="actions">
+      <button onclick="showForm()">+ Client</button>
+      <button onclick="exportData()">Exporter</button>
+
+      <label class="button">
+        Importer
+        <input type="file" accept="application/json" onchange="importData(event)" hidden>
+      </label>
+    </div>
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Rechercher nom, prénom, email, téléphone"
+      oninput="renderClients()"
+    >
+
+    <p id="count"></p>
+    <div id="clients"></div>
+  </section>
+
+  <section id="view-form" class="hidden">
+    <h2 id="form-title">Nouveau client</h2>
+
+    <input type="hidden" id="clientId">
+
+    <label>Nom
+      <input id="nom">
+    </label>
+
+    <label>Prénom
+      <input id="prenom">
+    </label>
+
+    <label>Email
+      <input id="email" type="email">
+    </label>
+
+    <label>Téléphone
+      <input id="telephone" type="tel">
+    </label>
+
+    <label>Notes
+      <textarea id="notes"></textarea>
+    </label>
+
+    <div class="actions">
+      <button onclick="saveClient()">Enregistrer</button>
+      <button onclick="showList()">Annuler</button>
+    </div>
+  </section>
+
+  <section id="view-detail" class="hidden">
+    <button onclick="showList()">← Retour</button>
+
+    <div class="card">
+      <h2 id="detail-name"></h2>
+      <p id="detail-contact"></p>
+      <p id="detail-notes"></p>
+
+      <div class="actions">
+        <button onclick="editCurrentClient()">Modifier</button>
+        <button class="danger" onclick="deleteCurrentClient()">Supprimer</button>
+      </div>
+    </div>
+
+    <h3>Photos</h3>
+
+    <div class="actions">
+      <label class="button">
+        Prendre photo
+        <input type="file" accept="image/*" capture="environment" onchange="addPhoto(event)" hidden>
+      </label>
+
+      <label class="button">
+        Importer photo
+        <input type="file" accept="image/*" onchange="addPhoto(event)" hidden>
+      </label>
+    </div>
+
+    <div id="photos" class="photo-grid"></div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
